@@ -15,7 +15,19 @@ you pick a topic
   → final.mp4 + titles, captions and hashtags for each platform
 ```
 
-## Start here
+## Setup: let Claude Code do it
+
+You need a Mac, [Claude Code](https://claude.com/claude-code) and, for drawing your character, the Codex CLI (Claude installs it for you). Open Claude Code in your home folder and paste:
+
+```
+Clone https://github.com/shiiinooo/shorts-animation-kit into ~/shorts-kit, then read
+~/shorts-kit/SETUP.md and follow it to install everything on my Mac. Ask me when you
+need me (my password, a login, a choice), then show me how to use the kit.
+```
+
+Claude installs the tools, sets up your voice (ElevenLabs or free local Kokoro), renders the example to prove it works, then shows you the workflow. It asks before anything that needs you. Afterwards, open Claude Code inside `~/shorts-kit` for every session.
+
+## Guides (if you want to read or do it by hand)
 
 | Step | Guide | Time |
 | --- | --- | --- |

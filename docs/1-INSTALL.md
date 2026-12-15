@@ -1,4 +1,6 @@
-# 1. Install (macOS)
+# 1. Install (macOS, by hand)
+
+> The easy way: paste the prompt from the README into Claude Code and it follows SETUP.md for you. This page is the manual version.
 
 ## Tools
 Install [Homebrew](https://brew.sh) if you don't have it, then:

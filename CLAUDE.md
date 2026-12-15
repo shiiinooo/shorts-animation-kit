@@ -10,7 +10,7 @@ studio/     STYLE.md (rules + every builder), HOOKS.md (first 5 s playbook), eng
             host/ (processed poses), fonts/, sfx_kit/, tools/
 episodes/   _template/ and one folder per video NNN-slug/: brief.md script.md shots.md episode.js assets/ (+CREDITS.md) vo/ renders/ publish.md
             004-card-typo-check/ is the reference episode (the "bank card" format)
-docs/       the human guides (install, character, voice, workflow)
+docs/       the human guides (install, character, voice, workflow); SETUP.md = the setup script for Claude
 .venv/      the one Python env. Always run tools as: .venv/bin/python studio/tools/<tool>.py, from the repo root
 ```
 

@@ -16,7 +16,7 @@ Given a topic (or "pick one": propose 3 everyday-tech mechanisms people use dail
    - **5 hook options** in different shapes (broken action · lying screen · impossible-sounding fact · unfair comparison · direct question). Score each on the HOOKS.md 12-point checklist; ship only one that scores ≥ 10. For each, the frame-0 action in one line.
    - **Fact sheet**: every claim, number and name in the script, each with a source URL. Prefer primary sources. Two sources for any number. Can't verify it → cut or soften. Never invent.
    - Search phrase: what people actually type.
-   - If the user gave a reference video: a "What the winner does" section (hook, length, beat count, words per second, payoff, ending) and the plan to mirror its *structure* (never its lines or look).
+   - If `episodes/<ep>/references/` exists (from `scout.py refs`: references.json with views/outlier/title/tags, refNN_transcript.txt, refNN_thumb.jpg) or the user gave a reference video: a "What the winner does" section (hook, length, beat count, words per second, payoff, ending) and the plan to mirror its *structure* (never its lines or look).
 2. **script.md**: a numbered table `# | line | purpose | on-screen idea`, then length estimate and pronunciation notes.
 
 ## Script rules

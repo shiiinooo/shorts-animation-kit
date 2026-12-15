@@ -7,7 +7,7 @@ Everything is made on your Mac. The animation is **code, not AI video**: each ep
 ▶️ **See the target:** [episodes/004-card-typo-check/renders/final.mp4](episodes/004-card-typo-check/renders/final.mp4)
 
 ```
-you pick a topic
+/daily: scout your niche (inspiration creators + search + what people ask) → top 3 topics ✋ you pick
   → Claude writes the script (facts checked, hook first)       ✋ you approve
   → Claude storyboards it and builds episode.js
   → voice: ElevenLabs (one take) or Kokoro (free, local)
@@ -54,6 +54,7 @@ studio/
   fonts/ sfx_kit/  fonts and recorded sound effects
   tools/           render.py, make_placeholder_host.py, tts.py (Kokoro), elevenlabs_vo.py, align.py (Whisper timing), prep_host.py, short_qa.py, openverse_sfx.py
 tools/cutroom/     live preview + frame-exact comments to Claude (used before every final render)
+research/          the Topic Radar: your niche, inspiration creators, scouted videos, idea bank, dashboard
 episodes/
   _template/       copy this for every new video
   004-card-typo-check/   the worked example: brief, script, shots, episode.js, assets, voice, final render
@@ -62,6 +63,8 @@ episodes/
 ## Cheat sheet
 
 ```bash
+.venv/bin/python studio/tools/scout.py search                                   # this week's top Shorts in your niche
+.venv/bin/python studio/tools/dashboard.py && open research/dashboard.html       # the Topic Radar
 .venv/bin/python studio/tools/render.py episodes/<ep> --stills 1,5,9 --blur 0    # preview PNGs + contact sheet
 .venv/bin/python studio/tools/elevenlabs_vo.py episodes/<ep>                     # ElevenLabs: whole script, one take -> vo/full.mp3
 .venv/bin/python studio/tools/align.py episodes/<ep> --write                     # time every line/word to that take

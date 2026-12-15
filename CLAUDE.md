@@ -10,6 +10,7 @@ studio/     STYLE.md (rules + every builder), HOOKS.md (first 5 s playbook), eng
             host/ (processed poses), fonts/, sfx_kit/, tools/
 episodes/   _template/ and one folder per video NNN-slug/: brief.md script.md shots.md episode.js assets/ (+CREDITS.md) vo/ renders/ publish.md
             004-card-typo-check/ is the reference episode (the "bank card" format)
+research/   the Topic Radar: niche.json, watchlist.json (inspiration creators), idea_seeds.json, data/<date>/ (scouted videos, topics, report), dashboard.html, ideas.md
 tools/      cutroom/ (the live review room, see "Cutroom review")
 docs/       the human guides (install, character, voice, workflow); SETUP.md = the setup script for Claude
 .venv/      the one Python env. Always run tools as: .venv/bin/python studio/tools/<tool>.py, from the repo root
@@ -18,6 +19,7 @@ docs/       the human guides (install, character, voice, workflow); SETUP.md = t
 ## The team (subagents in .claude/agents)
 | Agent | Owns | Writes |
 | --- | --- | --- |
+| `trend-scout` | last-7-day top videos in the niche (inspiration creators + YouTube search), outlier scores, the idea bank, topics, dashboard + report | research/data/<date>/, research/dashboard.html |
 | `scriptwriter` | topic research, fact-checking with sources, hook + retention-shaped script in the host's voice | brief.md, script.md |
 | `visual-director` | storyboard with the engine toolkit, licensed real images/logos, thumbnail concept | shots.md, assets/, assets/CREDITS.md |
 | `audio-producer` | the voiceover (provider from voice/VOICE.json), pronunciations, timing, levels, SFX balance | vo/, pronunciations |
@@ -25,7 +27,10 @@ docs/       the human guides (install, character, voice, workflow); SETUP.md = t
 
 You (the main session) are the **producer**: run the pipeline, pass context between agents, and stop at the gates.
 
-## Pipeline (`/episode <topic>`)
+## Daily routine (`/daily`): the main way to make a video
+First run: ask the niche, inspiration channels (optional) and own handles → niche.json, watchlist.json, idea_seeds.json. Then: scout → dashboard + top 3 picks ✋ → reference pack (`scout.py refs`) → script modeled on the winners ✋ → visuals + voice → live cut in Cutroom ✋ → final render → SEO pack with proven hashtags ✋ → the user posts. Full steps: `.claude/skills/daily/SKILL.md`. Adapt the winners' patterns, never copy their lines, titles or thumbnails.
+
+## Pipeline (`/episode <topic>`, when the user already knows the topic)
 1. `cp -R episodes/_template episodes/NNN-slug` (next number).
 2. **scriptwriter** → brief.md + script.md. ✋ **Gate 1**: show the recommended angle, hook and the script table; wait.
 3. **visual-director** → shots.md + assets; **editor** builds episode.js from shots.md; **audio-producer** → voice:
@@ -66,6 +71,11 @@ Cutroom is a live preview + comment room for the episode (tools/cutroom/README.m
 .venv/bin/python studio/tools/short_qa.py episodes/<ep>/renders/final.mp4       # QA: black/frozen frames, silence, loudness, length
 .venv/bin/python studio/tools/openverse_sfx.py episodes/<ep>                    # real CC0 SFX for each sound type -> sounds/
 .venv/bin/python studio/tools/prep_host.py brand/character studio/host          # after adding/changing poses
+.venv/bin/python studio/tools/scout.py watchlist | instagram | search          # this week's niche videos -> research/data/<today>/
+.venv/bin/python studio/tools/scout.py refs episodes/<ep> <url> ...           # reference pack: metadata, thumbnails, transcripts
+.venv/bin/python studio/tools/ideas.py --comments                           # idea bank: autocomplete, comments, calendar -> research/ideas.md
+.venv/bin/python studio/tools/hashtags.py --topic "a,b" --youtube-search     # proven hashtags per platform -> research/hashtags.json
+.venv/bin/python studio/tools/dashboard.py && open research/dashboard.html   # the Topic Radar
 tools/cutroom/bin/cutroom serve .                                            # live review room -> http://127.0.0.1:4810/?ep=<ep>
 tools/cutroom/bin/cutroom wait . --timeout 3600                              # (background) wake on the user's next comment
 ```

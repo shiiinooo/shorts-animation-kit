@@ -1,0 +1,9 @@
+{
+  "note": "Filled by Claude on the first /daily from the user's niche. queries = YouTube searches that define the niche (10-15 phrases people type). The trend-scout adds/removes queries as it learns.",
+  "niche": "",
+  "window_days": 7,
+  "per_query": 150,
+  "keep_top": 40,
+  "queries": [],
+  "accounts": {"youtube": "", "tiktok": "", "instagram": ""}
+}

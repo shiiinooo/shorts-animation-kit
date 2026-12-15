@@ -1,6 +1,19 @@
 # 4. Make a video
 
-## The easy way: let Claude produce it
+## The easy way: `/daily`
+
+```bash
+cd ~/shorts-kit
+claude
+> /daily
+```
+
+The first time, Claude asks your niche and any channels that inspire you (optional) and your own handles. Then every day:
+1. **Scout**: the last 7 days of top Shorts, TikToks and Reels from your inspiration creators and from a YouTube search of your niche, each scored against that creator's normal (3× = breaking out), plus what people type into YouTube/Google and ask in comments. You get `research/dashboard.html` and a report with the **top 3 topics**. ✋ You pick.
+2. Claude downloads the best reference videos for that topic (metadata, thumbnails, transcripts) and models the script on what made them work.
+3. Then the steps below, ending with an SEO pack whose hashtags are ranked by how the posts that used them actually performed.
+
+## Already know the topic: `/episode`
 
 ```bash
 cd ~/shorts-kit

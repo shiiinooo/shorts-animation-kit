@@ -53,12 +53,12 @@ Nothing to install: it runs on the kit's `.venv`. When they first open Claude Co
 ## 9. Show them how to use it
 In a short message (no wall of text), explain:
 1. **The robot on screen is a placeholder.** First job: their own character, with `/new-host` (Claude designs it with them and Codex draws the poses). About an hour.
-2. **Then every video is `/episode <topic>`.** Claude researches and writes the script, storyboards it, animates it in code, makes the voice and renders the MP4, stopping 3 times for their OK: script, preview frames, final video. They post it themselves.
+2. **Then every video starts with `/daily`.** The first time, Claude asks their niche and any channels that inspire them (optional). Every day it scouts what's working in the niche on YouTube, TikTok and Instagram plus what people search and ask, shows a report and a dashboard with the top 3 topics, they pick one, and Claude studies the winning videos, writes the script, storyboards it, animates it in code, makes the voice and renders the MP4, stopping for their OK at the topic, the script, the live cut in Cutroom and the final video with its SEO pack (titles, captions, hashtags for each platform). They post it themselves. If they already know the topic: `/episode <topic>`.
 3. **Before every final render, Claude opens the video in Cutroom** (a live preview in the browser, with the voice). They watch it and leave notes right on the frame (press C); Claude fixes them live. Show them Cutroom now on the example: `tools/cutroom/bin/cutroom serve .` in the background, then `open "http://127.0.0.1:4810/?ep=004-card-typo-check"`.
 4. **Tips:** give Claude a link to a top-performing short on the topic and say "clone its beats"; keep videos 35-45 s; change anything by just saying it ("make line 4 shorter", "bigger card at 12 s").
 5. Where things are: `episodes/` (one folder per video, `renders/final.mp4` is the result), `brand/HOST.md` (their character), `docs/` (guides if they want to read).
 
-Then ask: "Want to make your character now with /new-host?"
+Then ask: "Want to make your character now with /new-host? After that, /daily finds today's topic."
 
 ## Rules while you do this
 - Never print, log or commit `.env` or any key.

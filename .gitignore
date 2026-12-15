@@ -11,3 +11,11 @@ episodes/*/renders/*.mp4
 !episodes/004-card-typo-check/renders/final.mp4
 .cutroom/
 episodes/*/review/
+
+# research data (yours, regenerated daily)
+research/data/
+research/dashboard.html
+research/ideas.json
+research/ideas.md
+research/hashtags.json
+studio/models/

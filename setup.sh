@@ -26,4 +26,4 @@ PY
   fi
   .venv/bin/python -c "import kokoro; print('local voice (Kokoro) ready')"
 fi
-.venv/bin/python -c "import playwright, cv2, scipy, soundfile, faster_whisper; print('studio env ready')"
+.venv/bin/python -c "import playwright, cv2, scipy, soundfile, faster_whisper, yt_dlp; print('studio env ready')"

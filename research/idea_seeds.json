@@ -1,0 +1,8 @@
+{
+  "_about": "Seeds for studio/tools/ideas.py, filled by Claude from the niche on the first /daily. stems: how people start questions. objects: the things people own, use or do in the niche (autocomplete is asked about each, 30-80 of them). hit_families: themes of your best videos (ideas touching them get a boost). done: keywords of topics already made. calendar: dated moments [{event, date YYYY-MM-DD, ideas: [...]}]; ideas show up 21 days before.",
+  "stems": ["why does my", "why is my", "how does my", "why can't my", "how does a", "why do"],
+  "objects": [],
+  "hit_families": {},
+  "done": {},
+  "calendar": []
+}

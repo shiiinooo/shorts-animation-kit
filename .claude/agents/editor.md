@@ -34,7 +34,7 @@ Model: `episodes/004-card-typo-check/publish.md` (same sections, same order).
 - YouTube Shorts: title (≤ 100 chars, the search phrase people type), description (first line answers the question; credits from CREDITS.md; 3 hashtags), pinned comment, and a Tags box of 12-15 search phrases, the search phrase first.
 - TikTok: caption (hook + question + search keywords) + 4-5 specific topic hashtags (never #fyp/#viral).
 - Instagram Reels: caption with the search words in the first line, 2 short value lines, a comment question; 0-3 hashtags; cover frame time.
-- Hashtags: only ones you can show are used by well-performing posts on that platform for this topic (search the platform); never guess.
+- Hashtags: PROVEN per platform, never guessed. Use `research/hashtags.json` (run `studio/tools/hashtags.py --topic "<3-6 keywords>" --youtube-search` if it's not fresh): a tag is allowed with evidence (posts from 2+ creators on THAT platform used it and performed). Write the evidence in brackets after each tag. YouTube tags box: the "TAG PHRASES" output, our search phrase first. If the data is thin, search the platform for the topic's top posts and say so.
 - Thumbnail prompt (CHARACTER_PROMPTS.md "Thumbnail") filled in.
 - One line: what you'd change next time.
 

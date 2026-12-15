@@ -10,6 +10,7 @@ studio/     STYLE.md (rules + every builder), HOOKS.md (first 5 s playbook), eng
             host/ (processed poses), fonts/, sfx_kit/, tools/
 episodes/   _template/ and one folder per video NNN-slug/: brief.md script.md shots.md episode.js assets/ (+CREDITS.md) vo/ renders/ publish.md
             004-card-typo-check/ is the reference episode (the "bank card" format)
+tools/      cutroom/ (the live review room, see "Cutroom review")
 docs/       the human guides (install, character, voice, workflow); SETUP.md = the setup script for Claude
 .venv/      the one Python env. Always run tools as: .venv/bin/python studio/tools/<tool>.py, from the repo root
 ```
@@ -30,10 +31,18 @@ You (the main session) are the **producer**: run the pipeline, pass context betw
 3. **visual-director** → shots.md + assets; **editor** builds episode.js from shots.md; **audio-producer** → voice:
    - ElevenLabs: `elevenlabs_vo.py <ep> --estimate` (tell the user the credit cost), then `elevenlabs_vo.py <ep>` (ONE take, never per line), then `align.py <ep> --write`.
    - Kokoro: `tts.py <ep>` (one clip per line).
-4. **editor** → stills + contact sheet + hook strip, fixes. ✋ **Gate 2**: show them; wait.
+4. **editor** → stills + contact sheet + hook strip, fixes. Then **Cutroom review** (below): the user watches the live cut with the voice and leaves comments. ✋ **Gate 2**: fix every comment; wait until the user says it's good. **Never run the final render before that.**
 5. **editor** → final render + `short_qa.py` + publish.md; **audio-producer** checks the mix. ✋ **Gate 3**: final.mp4 path, publish.md, thumbnail prompt, what needs a human listen.
 
 New character: `/new-host`. Changes after delivery: edit script/episode.js, re-voice only what changed (Kokoro `tts.py --only N`; ElevenLabs: a new take of the whole script + `align.py --write`), re-render.
+
+## Cutroom review (always, before any final render)
+Cutroom is a live preview + comment room for the episode (tools/cutroom/README.md). It plays `episode.js` in the browser with the voice and SFX, no render needed, and hot-reloads on every save.
+1. Serve it once per session, in the background: `tools/cutroom/bin/cutroom serve .` (port 4810). If the port is taken, it's probably already running.
+2. Give the user the link: `http://127.0.0.1:4810/?ep=<NNN-slug>` (and `open` it). Tell them: Space plays; press **C**, mark the frame, type a note, Enter. ⌘S saves code edits.
+3. Listen for comments: run `tools/cutroom/bin/cutroom wait . --timeout 3600` in the background. It exits with the comment text, the frame PNG paths (Read them) and the line on screen. The header shows "Claude is watching". Comments also arrive with the user's next chat message (the UserPromptSubmit hook in .claude/settings.json), or print them with `cutroom inbox .`.
+4. Fix each comment in episode.js (the preview reloads by itself), then answer it: `tools/cutroom/bin/cutroom reply . <id> "what changed" --resolve`. Restart `wait` after each batch.
+5. Only when the user says it's good: the final render.
 
 ## House rules
 - Facts verified with sources, never invented. Unverifiable → cut or soften.
@@ -57,4 +66,6 @@ New character: `/new-host`. Changes after delivery: edit script/episode.js, re-v
 .venv/bin/python studio/tools/short_qa.py episodes/<ep>/renders/final.mp4       # QA: black/frozen frames, silence, loudness, length
 .venv/bin/python studio/tools/openverse_sfx.py episodes/<ep>                    # real CC0 SFX for each sound type -> sounds/
 .venv/bin/python studio/tools/prep_host.py brand/character studio/host          # after adding/changing poses
+tools/cutroom/bin/cutroom serve .                                            # live review room -> http://127.0.0.1:4810/?ep=<ep>
+tools/cutroom/bin/cutroom wait . --timeout 3600                              # (background) wake on the user's next comment
 ```

@@ -11,7 +11,7 @@ you pick a topic
   → Claude writes the script (facts checked, hook first)       ✋ you approve
   → Claude storyboards it and builds episode.js
   → voice: ElevenLabs (one take) or Kokoro (free, local)
-  → preview stills / contact sheet                             ✋ you approve
+  → live preview in Cutroom: you comment on frames, Claude fixes ✋ you approve
   → final.mp4 + titles, captions and hashtags for each platform
 ```
 
@@ -53,6 +53,7 @@ studio/
   host/            processed poses the engine uses (a placeholder robot until you add yours)
   fonts/ sfx_kit/  fonts and recorded sound effects
   tools/           render.py, make_placeholder_host.py, tts.py (Kokoro), elevenlabs_vo.py, align.py (Whisper timing), prep_host.py, short_qa.py, openverse_sfx.py
+tools/cutroom/     live preview + frame-exact comments to Claude (used before every final render)
 episodes/
   _template/       copy this for every new video
   004-card-typo-check/   the worked example: brief, script, shots, episode.js, assets, voice, final render

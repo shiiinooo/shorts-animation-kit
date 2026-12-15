@@ -1,0 +1,68 @@
+{
+  "name": "Shorts studio",
+  "episodes": "episodes",
+  "episode_file": "episode.js",
+  "entry": "engine.html",
+  "fps": 30,
+  "viewport": [
+    1080,
+    1920
+  ],
+  "mounts": [
+    [
+      "three/",
+      "studio/engine/three/"
+    ],
+    [
+      "fonts/",
+      "studio/fonts/"
+    ],
+    [
+      "assets/",
+      "{ep}/assets/"
+    ],
+    [
+      "",
+      "{ep}/"
+    ],
+    [
+      "",
+      "studio/engine/"
+    ],
+    [
+      "",
+      "studio/host/"
+    ]
+  ],
+  "audio": [
+    "{ep}/vo/full.mp3",
+    "{ep}/vo/full.wav"
+  ],
+  "segments": "{ep}/vo/seg*.wav",
+  "sfx_dirs": [
+    "{ep}/sounds",
+    "studio/sfx_kit"
+  ],
+  "preview_inject": "window.W3_BLUR=0;",
+  "still_inject": "",
+  "chromium_args": [
+    "--allow-file-access-from-files",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+    "--ignore-gpu-blocklist"
+  ],
+  "commands": {
+    "stills": {
+      "label": "Still here",
+      "cmd": ".venv/bin/python studio/tools/render.py {ep} --no-vo --blur 0 --stills {t}"
+    },
+    "final": {
+      "label": "Render final",
+      "cmd": ".venv/bin/python studio/tools/render.py {ep} --workers 4 --blur 8"
+    },
+    "qa": {
+      "label": "QA",
+      "cmd": ".venv/bin/python studio/tools/short_qa.py {ep}/renders/final.mp4 --sheets"
+    }
+  }
+}

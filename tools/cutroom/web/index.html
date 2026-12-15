@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutroom</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">◧</span> Cutroom <span id="projName" class="dim"></span></div>
+  <select id="epSel" title="Episode"></select>
+  <div class="sep"></div>
+  <div id="cmdBtns"></div>
+  <div class="grow"></div>
+  <div id="claude" class="claude" title="How comments reach Claude"><span class="dot"></span><span id="claudeTxt">Claude</span></div>
+</header>
+
+<main id="app">
+  <!-- left: comments / jobs / episode -->
+  <section id="left" class="panel">
+    <nav class="tabs" data-for="left">
+      <button data-tab="comments" class="on">Comments <b id="cCount"></b></button>
+      <button data-tab="jobs">Jobs</button>
+      <button data-tab="episode">Episode</button>
+    </nav>
+    <div class="tab on" data-tab="comments">
+      <div class="filters"><label><input type="checkbox" id="showResolved"> show resolved</label></div>
+      <div id="cList" class="clist"></div>
+    </div>
+    <div class="tab" data-tab="jobs"><div id="jobList"></div><pre id="jobLog" class="log"></pre></div>
+    <div class="tab" data-tab="episode"><div id="epInfo" class="kv"></div></div>
+  </section>
+
+  <!-- center: program monitor -->
+  <section id="center" class="panel">
+    <div class="mon-head">
+      <span class="mon-title">Program</span>
+      <div class="seg" id="srcSeg"><button data-src="live" class="on" title="The episode code, running live">Live</button><button data-src="render" title="The last rendered MP4">Rendered</button></div>
+      <div class="grow"></div>
+      <div class="seg" id="toolSeg" title="Comment tools (C toggles)">
+        <button data-tool="rect" title="Box">▭</button><button data-tool="arrow" title="Arrow">➚</button><button data-tool="point" title="Point">◉</button><button data-tool="pen" title="Pen">✎</button>
+      </div>
+      <button id="commentBtn" class="accent" title="Comment on this frame (C)">💬 Comment</button>
+    </div>
+    <div id="monitor">
+      <div id="screen">
+        <iframe id="frame" title="Live composition"></iframe>
+        <video id="rvideo" playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div id="err" class="err"></div>
+      <div id="loading" class="loading">Loading…</div>
+      <div id="pop" class="pop">
+        <div class="pop-h" id="popH"></div>
+        <textarea id="popTxt" rows="3" placeholder="What should change here? (Enter sends to Claude, Shift+Enter for a new line)"></textarea>
+        <div class="pop-b"><span class="dim" id="popNote"></span><div class="grow"></div><button id="popCancel">Cancel</button><button id="popSend" class="accent">Send to Claude ⏎</button></div>
+      </div>
+    </div>
+    <div class="transport">
+      <span id="tc" class="tc">0:00.00</span><span class="dim" id="fr">f 0</span>
+      <div class="grow"></div>
+      <button id="bStart" title="Start (Home)">⏮</button>
+      <button id="bPrev" title="Previous frame (←)">◂</button>
+      <button id="bPlay" class="play" title="Play / pause (Space)">▶</button>
+      <button id="bNext" title="Next frame (→)">▸</button>
+      <button id="bEnd" title="End (End)">⏭</button>
+      <button id="bLoop" title="Loop In→Out (L)">⟲</button>
+      <div class="grow"></div>
+      <label class="vol" title="Voice volume">🎙<input id="voVol" type="range" min="0" max="1" step=".05" value="1"></label>
+      <label class="vol" title="Sound effects volume">✦<input id="sfxVol" type="range" min="0" max="1" step=".05" value=".7"></label>
+      <span id="audioState" class="astate" title="Sound status (click anywhere to enable)"></span>
+      <span class="dim" id="perf"></span><span class="dim" id="durTxt"></span>
+    </div>
+  </section>
+
+  <!-- right: inspector / code / script -->
+  <section id="right" class="panel">
+    <nav class="tabs" data-for="right">
+      <button data-tab="inspector" class="on">Inspector</button>
+      <button data-tab="code">Code</button>
+      <button data-tab="docs">Docs</button>
+      <button data-tab="keys">Keys</button>
+    </nav>
+    <div class="tab on" data-tab="inspector"><div id="insp"></div></div>
+    <div class="tab" data-tab="code">
+      <div class="code-head"><select id="fileSel"></select><span id="codeState" class="dim"></span><div class="grow"></div><button id="saveBtn" class="accent" title="Save (⌘S), preview reloads">Save</button></div>
+      <div id="codeWrap"></div>
+    </div>
+    <div class="tab" data-tab="docs"><div class="code-head"><select id="docSel"></select></div><pre id="docView" class="doc"></pre></div>
+    <div class="tab" data-tab="keys"><div class="kv keys">
+      <div><b>Space</b> play / pause</div><div><b>J K L</b> back · stop · forward (L again = 2×)</div>
+      <div><b>← →</b> one frame · <b>⇧← ⇧→</b> one second</div><div><b>↑ ↓</b> previous / next talk line</div>
+      <div><b>Home End</b> start / end</div><div><b>I O</b> set In / Out · <b>X</b> clear</div>
+      <div><b>⌥L</b> loop In→Out</div><div><b>C</b> comment on this frame · <b>Esc</b> cancel</div>
+      <div><b>1-4</b> box · arrow · point · pen</div><div><b>+ −</b> zoom timeline · <b>\</b> fit</div>
+      <div><b>⌘S</b> save code</div><div>Drag talk clips to move, drag their edges to trim, double-click to edit text.</div>
+    </div></div>
+  </section>
+
+  <!-- bottom: timeline -->
+  <section id="timeline" class="panel">
+    <div class="tl-bar">
+      <span class="mon-title">Timeline</span><span class="dim" id="inout"></span>
+      <div class="grow"></div>
+      <button id="zOut" title="Zoom out (−)">−</button><button id="zFit" title="Fit (\)">fit</button><button id="zIn" title="Zoom in (+)">+</button>
+    </div>
+    <div class="tl">
+      <div class="tl-heads">
+        <div class="th ruler-h"></div>
+        <div class="th" data-k="comments">💬 Comments</div>
+        <div class="th" data-k="talk">T1 Talk</div>
+        <div class="th" data-k="marks">M Beats</div>
+        <div class="th" data-k="sfx">A2 SFX</div>
+        <div class="th tall" data-k="vo">A1 Voice</div>
+      </div>
+      <div class="tl-body" id="tlBody">
+        <div id="tlInner">
+          <canvas id="ruler" class="sticky"></canvas>
+          <div class="lane" data-k="comments"></div>
+          <div class="lane" data-k="talk"></div>
+          <div class="lane" data-k="marks"></div>
+          <div class="lane" data-k="sfx"></div>
+          <div class="lane tall" data-k="vo"><canvas id="wave" class="sticky"></canvas></div>
+          <div id="inoutBox"></div>
+          <div id="playhead"><div class="ph-cap"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/markdown/markdown.min.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

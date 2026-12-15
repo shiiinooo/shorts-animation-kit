@@ -20,7 +20,8 @@ Read first: `studio/STYLE.md` (every rule and builder), `studio/engine/engine.js
 `studio/tools/render.py episodes/<ep> --stills <mid-point of every line + every transition> --blur 0` → `renders/stills/contact_sheet.png`. Look at it and at full-size stills. Fix overlaps, text under the host or the captions, text off-canvas, tiny text, empty frames, dead moments over 2 s.
 **Hook strip:** stills at 0, 0.5, 1 … 5 s tiled into one row `renders/stills/hook_strip.png`; check it against the HOOKS.md shot plan. Show the contact sheet + hook strip at Gate 2.
 
-## 3. Final
+## 3. Final (only after the user approved the cut in Cutroom)
+The producer runs the Cutroom review (CLAUDE.md) after your stills. If you're asked to fix review comments, the comment text and frame PNGs are in `episodes/<ep>/review/`; edit episode.js and report what changed per comment id. Never run the final render until the producer says the user approved.
 - Voice present (`vo/full.mp3` timed by align.py, or `vo/seg*.wav`): `studio/tools/render.py episodes/<ep> --workers 4 --blur 8` → `renders/final.mp4` (-14 LUFS).
 - Optional real sounds: `studio/tools/openverse_sfx.py episodes/<ep>` (CC0 from Openverse into `sounds/`, peak-aligned on the cue frames).
 - `studio/tools/short_qa.py episodes/<ep>/renders/final.mp4 --sheets` → fix every FAIL, judge every WARN.

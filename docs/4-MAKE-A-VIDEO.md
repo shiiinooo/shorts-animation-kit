@@ -16,10 +16,11 @@ Claude is the **producer**. It runs a small team of subagents (in `.claude/agent
 | 2 | `visual-director` | `shots.md` (storyboard), `assets/` (licensed images + `CREDITS.md`) | |
 | 3 | `editor` | `episode.js` | |
 | 4 | `audio-producer` | the voice (ElevenLabs one take + timing, or Kokoro clips) | |
-| 5 | `editor` | stills + contact sheet + hook strip | ✋ **2**: approve the frames |
+| 5 | `editor` + you | stills, then the **live cut in Cutroom** (browser preview with voice): you comment on any frame, Claude fixes it live | ✋ **2**: say it's good |
 | 6 | `editor` + `audio-producer` | `renders/final.mp4`, QA report, `publish.md` (titles, captions, hashtags per platform) | ✋ **3**: watch it, then post it yourself |
 
 Tips:
+- In Cutroom: Space plays, ←/→ steps a frame, **C** adds a comment (draw a box or arrow on the frame, type, Enter). Claude sees the exact frame and the line being spoken. You can also drag a talk line on the timeline to retime it, or edit the code and press ⌘S.
 - Give it a reference: paste the link of a top-performing short on your topic and say "clone its beats". The best results came from copying a winner's **structure and pacing**, never its look or its words.
 - To change something after delivery, just say it ("line 4 is too long", "make the card bigger at 12 s"). Claude edits, re-voices only what changed, and re-renders.
 - Nothing gets posted automatically. You upload `final.mp4` yourself.

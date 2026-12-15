@@ -1,0 +1,5 @@
+#!/bin/sh
+# Cutroom launcher: uses the kit's Python env (.venv at the repo root, with playwright for exact frames).
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+PY="$DIR/../../.venv/bin/python"; [ -x "$PY" ] || PY="$(command -v python3)"
+exec "$PY" "$DIR/cutroom.py" "$@"

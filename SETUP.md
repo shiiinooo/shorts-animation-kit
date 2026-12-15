@@ -44,15 +44,19 @@ open episodes/004-card-typo-check/renders/final.mp4
 ```
 Show them the stills (made on their Mac just now) and the example video: "this is the style you'll make".
 
-## 7. Codex (for drawing their character)
+## 7. Cutroom (the review room)
+Nothing to install: it runs on the kit's `.venv`. When they first open Claude Code inside `~/shorts-kit`, Claude Code may ask them to trust the project's settings (`.claude/settings.json` has a hook that brings their Cutroom comments into the chat); tell them to accept.
+
+## 8. Codex (for drawing their character)
 `command -v codex`. If missing: `npm install -g @openai/codex`. Then ask them to run `codex login` in their own Terminal (it opens a browser) and tell you when done. Check with `codex --version`. If they don't use Codex, ChatGPT works too (docs/2-CHARACTER.md explains how).
 
-## 8. Show them how to use it
+## 9. Show them how to use it
 In a short message (no wall of text), explain:
 1. **The robot on screen is a placeholder.** First job: their own character, with `/new-host` (Claude designs it with them and Codex draws the poses). About an hour.
 2. **Then every video is `/episode <topic>`.** Claude researches and writes the script, storyboards it, animates it in code, makes the voice and renders the MP4, stopping 3 times for their OK: script, preview frames, final video. They post it themselves.
-3. **Tips:** give Claude a link to a top-performing short on the topic and say "clone its beats"; keep videos 35-45 s; change anything by just saying it ("make line 4 shorter", "bigger card at 12 s").
-4. Where things are: `episodes/` (one folder per video, `renders/final.mp4` is the result), `brand/HOST.md` (their character), `docs/` (guides if they want to read).
+3. **Before every final render, Claude opens the video in Cutroom** (a live preview in the browser, with the voice). They watch it and leave notes right on the frame (press C); Claude fixes them live. Show them Cutroom now on the example: `tools/cutroom/bin/cutroom serve .` in the background, then `open "http://127.0.0.1:4810/?ep=004-card-typo-check"`.
+4. **Tips:** give Claude a link to a top-performing short on the topic and say "clone its beats"; keep videos 35-45 s; change anything by just saying it ("make line 4 shorter", "bigger card at 12 s").
+5. Where things are: `episodes/` (one folder per video, `renders/final.mp4` is the result), `brand/HOST.md` (their character), `docs/` (guides if they want to read).
 
 Then ask: "Want to make your character now with /new-host?"
 

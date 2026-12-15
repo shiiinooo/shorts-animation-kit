@@ -1,0 +1,8 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "timeout": 15,
+        "command": "\"$CLAUDE_PROJECT_DIR/tools/cutroom/bin/cutroom\" inbox \"$CLAUDE_PROJECT_DIR\" --hook 2>/dev/null || true"}]}
+    ]
+  }
+}

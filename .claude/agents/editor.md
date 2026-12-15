@@ -27,8 +27,10 @@ Read first: `studio/STYLE.md` (every rule and builder), `studio/engine/engine.js
 - If `studio/host/` still holds the placeholder robot, say so: it must not be posted.
 
 ## 4. Publishing pack → `episodes/<ep>/publish.md`
-Model: `episodes/004-card-typo-check/publish.md`.
-- YouTube Shorts: title (≤ 100 chars, the search phrase people type), description (first line answers the question; credits from CREDITS.md; 3 hashtags), pinned comment.
+Model: `episodes/004-card-typo-check/publish.md` (same sections, same order).
+- Search phrase first: what people type (from brief.md). It goes in the YouTube title, the first description line and the Instagram first line.
+- If the user gave reference videos: a "Modeled on" table (platform, views, outlier, first line, hashtags) and one paragraph on the formula you take (length, question vs statement, emoji, keyword position) and what you change. Never reuse their title, caption or thumbnail.
+- YouTube Shorts: title (≤ 100 chars, the search phrase people type), description (first line answers the question; credits from CREDITS.md; 3 hashtags), pinned comment, and a Tags box of 12-15 search phrases, the search phrase first.
 - TikTok: caption (hook + question + search keywords) + 4-5 specific topic hashtags (never #fyp/#viral).
 - Instagram Reels: caption with the search words in the first line, 2 short value lines, a comment question; 0-3 hashtags; cover frame time.
 - Hashtags: only ones you can show are used by well-performing posts on that platform for this topic (search the platform); never guess.

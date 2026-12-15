@@ -1,0 +1,60 @@
+# Explainer shorts studio
+
+Vertical explainer shorts (YouTube Shorts, TikTok, Reels), 35-45 s, hosted by the channel's mascot (brand/HOST.md). Everything is made locally: the animation is code (studio/engine), the voice is ElevenLabs or Kokoro (voice/VOICE.json "provider"). No AI video.
+
+## Folder map
+```
+brand/      HOST.md (character bible + channel identity), CHARACTER_PROMPTS.md, character/ (pose sources + _character_sheet.png), prompts/
+voice/      VOICE.json (provider + settings), pronunciations.json (Kokoro), pronunciations_elevenlabs.json, VOICE_GUIDE.md
+studio/     STYLE.md (rules + every builder), HOOKS.md (first 5 s playbook), engine/ (engine.html, engine.js, world3d.js),
+            host/ (processed poses), fonts/, sfx_kit/, tools/
+episodes/   _template/ and one folder per video NNN-slug/: brief.md script.md shots.md episode.js assets/ (+CREDITS.md) vo/ renders/ publish.md
+            004-card-typo-check/ is the reference episode (the "bank card" format)
+docs/       the human guides (install, character, voice, workflow)
+.venv/      the one Python env. Always run tools as: .venv/bin/python studio/tools/<tool>.py, from the repo root
+```
+
+## The team (subagents in .claude/agents)
+| Agent | Owns | Writes |
+| --- | --- | --- |
+| `scriptwriter` | topic research, fact-checking with sources, hook + retention-shaped script in the host's voice | brief.md, script.md |
+| `visual-director` | storyboard with the engine toolkit, licensed real images/logos, thumbnail concept | shots.md, assets/, assets/CREDITS.md |
+| `audio-producer` | the voiceover (provider from voice/VOICE.json), pronunciations, timing, levels, SFX balance | vo/, pronunciations |
+| `editor` | episode.js, preview stills, fixes, final render, QA, publishing pack | episode.js, renders/, publish.md |
+
+You (the main session) are the **producer**: run the pipeline, pass context between agents, and stop at the gates.
+
+## Pipeline (`/episode <topic>`)
+1. `cp -R episodes/_template episodes/NNN-slug` (next number).
+2. **scriptwriter** → brief.md + script.md. ✋ **Gate 1**: show the recommended angle, hook and the script table; wait.
+3. **visual-director** → shots.md + assets; **editor** builds episode.js from shots.md; **audio-producer** → voice:
+   - ElevenLabs: `elevenlabs_vo.py <ep> --estimate` (tell the user the credit cost), then `elevenlabs_vo.py <ep>` (ONE take, never per line), then `align.py <ep> --write`.
+   - Kokoro: `tts.py <ep>` (one clip per line).
+4. **editor** → stills + contact sheet + hook strip, fixes. ✋ **Gate 2**: show them; wait.
+5. **editor** → final render + `short_qa.py` + publish.md; **audio-producer** checks the mix. ✋ **Gate 3**: final.mp4 path, publish.md, thumbnail prompt, what needs a human listen.
+
+New character: `/new-host`. Changes after delivery: edit script/episode.js, re-voice only what changed (Kokoro `tts.py --only N`; ElevenLabs: a new take of the whole script + `align.py --write`), re-render.
+
+## House rules
+- Facts verified with sources, never invented. Unverifiable → cut or soften.
+- One voice forever (voice/VOICE.json); change it only when the user asks.
+- Character, palette, fonts and layout stay identical across episodes (brand/HOST.md, studio/STYLE.md).
+- Every episode follows STYLE.md's Retention rules and studio/HOOKS.md: moving frame 0, hook ≤ 12 everyday words with stakes, one aha, change every 1-1.5 s, one dive + x-ray moment, end on a punchline (no tutorial tail), captions on, no silent second, 35-45 s.
+- Clone a winning reference's beats and pacing, never its look, lines, titles or thumbnails.
+- Episodes cited in STYLE.md and HOOKS.md other than 004 aren't in this repo.
+- `studio/host/` ships with a placeholder robot (make_placeholder_host.py). Until the user has run /new-host, remind them before any final render meant for posting.
+- Images from the internet only with a clear licence, logged in assets/CREDITS.md; logos unaltered and used only to identify the brand.
+- Never print, log or commit the ElevenLabs key (.env).
+- Nothing is published or uploaded anywhere without the user's explicit go.
+
+## Commands
+```bash
+.venv/bin/python studio/tools/render.py episodes/<ep> --stills 1,5,9 --blur 0   # previews -> renders/stills/contact_sheet.png
+.venv/bin/python studio/tools/render.py episodes/<ep> --workers 4 --blur 8      # final -> renders/final.mp4 (-14 LUFS); voice from vo/seg*.wav or vo/full.mp3
+.venv/bin/python studio/tools/elevenlabs_vo.py episodes/<ep> [--estimate]       # ElevenLabs one take -> vo/full.mp3
+.venv/bin/python studio/tools/align.py episodes/<ep> --write                    # Whisper line + word times -> episode.js talk
+.venv/bin/python studio/tools/tts.py episodes/<ep> [--only 3,7]                 # Kokoro per-line clips -> vo/seg01.wav ...
+.venv/bin/python studio/tools/short_qa.py episodes/<ep>/renders/final.mp4       # QA: black/frozen frames, silence, loudness, length
+.venv/bin/python studio/tools/openverse_sfx.py episodes/<ep>                    # real CC0 SFX for each sound type -> sounds/
+.venv/bin/python studio/tools/prep_host.py brand/character studio/host          # after adding/changing poses
+```

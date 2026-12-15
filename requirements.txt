@@ -1,0 +1,8 @@
+# core studio env (Python 3.12). Install with ./setup.sh
+numpy
+scipy
+soundfile
+opencv-python-headless
+pillow
+playwright
+faster-whisper

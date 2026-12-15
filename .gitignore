@@ -1,0 +1,11 @@
+.venv/
+voice/models/
+voice/previews/
+__pycache__/
+.DS_Store
+.env
+episodes/*/renders/stills/
+episodes/*/renders/qa/
+# keep each episode's final.mp4 out of git, except the example
+episodes/*/renders/*.mp4
+!episodes/004-card-typo-check/renders/final.mp4

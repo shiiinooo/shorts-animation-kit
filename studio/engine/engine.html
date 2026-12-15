@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./three/three.module.js","three/addons/":"./three/addons/"}}</script>
+<style>
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mono;src:url(fonts/jetbrains-mono-latin-600-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#E6E6E9}
+#bg{position:absolute;inset:-200px;
+  background-image:linear-gradient(rgba(150,152,165,.28) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(150,152,165,.28) 1.5px,transparent 1.5px);
+  background-size:46px 46px;background-position:-2px -2px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%,rgba(0,0,0,.10) 100%)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#ui{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.abs{position:absolute;left:0;top:0;display:none;transform-origin:center center}
+.w{display:inline-block;white-space:pre}
+.serif{font-family:Serif;font-style:italic;color:#1b1b20;letter-spacing:-1.5px}
+.anton{font-family:Anton;color:#121216;line-height:.98;letter-spacing:.5px}
+.dm{font-family:DM;font-weight:800}
+.mono{font-family:Mono}
+.chip{position:relative;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 34px 50px -20px rgba(40,25,110,.45),inset 0 -12px 26px rgba(0,0,0,.20),inset 0 10px 20px rgba(255,255,255,.45)}
+.chip::after{content:'';position:absolute;left:10%;top:6%;width:60%;height:36%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
+.chip svg{width:56%;height:56%;position:absolute}
+.dot{border:3px dashed #2a2a30;padding:2px 26px 10px;position:relative;white-space:nowrap}
+.dot i{position:absolute;width:13px;height:13px;background:#fff;border:3px solid #2a2a30;box-sizing:border-box}
+.pill{font-family:DM;font-weight:800;font-size:38px;letter-spacing:2px;padding:16px 34px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 22px 34px -14px rgba(0,0,0,.35),inset 0 -6px 12px rgba(0,0,0,.15),inset 0 6px 10px rgba(255,255,255,.5)}
+.bigpill{background:linear-gradient(160deg,#3B22D6,#2A13B5 60%,#220E96);color:#fff;border-radius:46px;padding:34px 52px 40px;
+  font-family:DM;font-weight:800;line-height:.95;letter-spacing:-3px;box-shadow:0 40px 60px -26px rgba(42,19,181,.6)}
+.sphere{border-radius:50%;background:radial-gradient(circle at 32% 28%,#F6FFC6 0%,#C9F04E 38%,#8DBB22 78%,#6E9417 100%);
+  box-shadow:0 18px 28px -10px rgba(80,110,10,.45)}
+.card{background:#FBFBFC;border-radius:30px;box-shadow:0 40px 60px -30px rgba(20,20,40,.35),0 0 0 1.5px rgba(0,0,0,.06);box-sizing:border-box;padding:30px 40px}
+.label{font-family:DM;font-weight:700;font-size:27px;letter-spacing:5px}
+.counter{font-family:DM;font-weight:800;letter-spacing:-6px;color:#F5931E;white-space:nowrap;text-shadow:0 0 40px rgba(245,150,20,.45),0 4px 0 #E07A0C}
+.arc{width:1900px;height:1900px;border-radius:50%;border:64px solid rgba(205,206,212,.9);box-sizing:border-box}
+/* captions (fixed UI layer, not zoomed by the camera) */
+.cap{position:absolute;display:none;text-align:center;font-family:DM;font-weight:800;text-transform:uppercase;letter-spacing:-1px;line-height:1.05;
+  color:#fff;-webkit-text-stroke:14px #15151b;paint-order:stroke fill;white-space:nowrap;transform-origin:center center}
+.cap span{display:inline-block;margin:0 .2em;transform-origin:center 70%}
+.stamp{font-family:Anton;letter-spacing:4px;border:12px solid currentColor;border-radius:26px;padding:6px 40px 0;white-space:nowrap;
+  background:rgba(255,255,255,.88);box-shadow:0 30px 50px -20px rgba(0,0,0,.35)}
+.callout{font-family:DM;font-weight:800;font-size:40px;background:#fff;color:#18181c;padding:12px 26px;border-radius:18px;white-space:nowrap;
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.35),0 0 0 3px #18181c}
+</style></head>
+<body><div id="bg"></div><div id="vig"></div><div id="stage"></div><div id="ui"></div><script src="host_data.js"></script>
+<script src="episode.js"></script>
+<script src="engine.js"></script>
+</body></html>

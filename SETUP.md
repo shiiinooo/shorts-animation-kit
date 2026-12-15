@@ -58,7 +58,9 @@ In a short message (no wall of text), explain:
 4. **Tips:** give Claude a link to a top-performing short on the topic and say "clone its beats"; keep videos 35-45 s; change anything by just saying it ("make line 4 shorter", "bigger card at 12 s").
 5. Where things are: `episodes/` (one folder per video, `renders/final.mp4` is the result), `brand/HOST.md` (their character), `docs/` (guides if they want to read).
 
-Then ask: "Want to make your character now with /new-host? After that, /daily finds today's topic."
+6. **How to start a session:** the commands only exist when Claude Code is opened inside the kit. Every time: open Terminal, `cd ~/shorts-kit`, `claude`. The first time, accept "trust this folder".
+
+End with exactly what to do next: "Close this chat, then in Terminal run `cd ~/shorts-kit && claude` and type **/new-host** to make your character. After that, **/daily** finds today's topic." (This setup session was started outside the kit, so /new-host and /daily don't work here yet.)
 
 ## Rules while you do this
 - Never print, log or commit `.env` or any key.
